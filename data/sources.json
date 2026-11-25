@@ -5,7 +5,8 @@
     "url": "https://www.aubg.edu/wp-content/uploads/2026/09/AY-2026-27-2nd-ed.pdf",
     "audience": "undergraduate",
     "year": "2026-27",
-    "headings": "bookmarks"
+    "headings": "bookmarks",
+    "tables": true
   },
   {
     "filename": "student_handbook_2025_26.pdf",
@@ -13,7 +14,8 @@
     "url" : "https://www.aubg.edu/wp-content/uploads/2025/10/AUBG-Student-Hnadbook-AY-2025-2026.pdf",
     "audience" : "all students",
     "year" : "2025-26",
-    "headings" : "fonts"
+    "headings" : "fonts",
+    "tables" : false
   },
   {
     "filename": "emba_policies_cohort25.pdf",
@@ -21,6 +23,7 @@
     "url" : "https://www.aubg.edu/wp-content/uploads/2026/01/AUBG-EMBA-Graduate-Programs-Academic-Policies-Procedures-Cohort-25-January-2026.pdf",
     "audience" : "EMBA",
     "year": "2026",
-    "headings": "bookmarks"
+    "headings": "bookmarks",
+    "tables" : false
   }
 ]

@@ -7,6 +7,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 SOURCES_FILE = PROJECT_ROOT/"data"/"sources.json"
 RAW_DIR = PROJECT_ROOT/"data"/"raw"
 INDEX_DIR = PROJECT_ROOT/"data"/"index"
+PROCESSED_DIR = PROJECT_ROOT/"data"/"processed"
 
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
 if not OPENAI_API_KEY:
