@@ -155,6 +155,42 @@ def make_course_chunks(doc):
 
     return chunks
 
+def make_overview_chunks(doc):
+    toc = doc["toc"]
+    path = []
+    printed = {p["page"]: p["printed_page"] for p in doc["pages"]}
+    result = []
+
+    for i, (level, title, page) in enumerate(toc):
+        path = path[:level-1] +[title]
+
+        children = []
+        for child_level, child_title, _ in toc[i+1:]:
+            if child_level <= level:
+                break
+            if child_level == level + 1:
+                children.append(child_title)
+        if not children:
+            continue
+
+        section = " > ".join(path)
+        printed_page = printed.get(page, str(page))
+
+        result.append({
+            "text": f"{section}: This section contains: {', '.join(children)}.",
+            "section": section,
+            "page_start": page,
+            "page_end": page,
+            "printed_page_start": printed_page,
+            "printed_page_end": printed_page,
+            "filename": doc["filename"],
+            "title": doc["title"],
+            "audience": doc["audience"],
+            "year": doc["year"],
+        })
+    return result
+
+
 
 def chunk_all():
     all_chunks = []
@@ -164,6 +200,7 @@ def chunk_all():
         headings = get_headings(doc, lines)
         all_chunks += make_chunks(doc, lines, headings)
         all_chunks += make_course_chunks(doc)
+        all_chunks += make_overview_chunks(doc)
         print(doc["filename"], "->", len(all_chunks), "chunks so far")
 
     return all_chunks
@@ -171,6 +208,7 @@ def chunk_all():
 
 
 if __name__ == "__main__":
+    """
     sources = {}
     for source in load_sources():
         sources[source["filename"]] = source
@@ -181,3 +219,7 @@ if __name__ == "__main__":
     for chunk in courses[:3]:
         print(chunk["page_start"], chunk["text"][:200])
         print()
+    """
+    doc = load_document(load_sources()[0])  # the catalog
+    for c in make_overview_chunks(doc):
+        print(c["printed_page_start"], c["text"][:150])

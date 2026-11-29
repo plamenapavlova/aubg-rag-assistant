@@ -2,6 +2,8 @@ import json
 import re
 
 import numpy as np
+from networkx.algorithms.tournament import score_sequence
+from openai.types import vector_store_search_params
 from sentence_transformers import SentenceTransformer
 from src import config
 from src.chunker import chunk_all
@@ -65,20 +67,24 @@ def search(question, chunks, vectors):
 if __name__ == "__main__":
     chunks, vectors = load_index()
     print(len(chunks), "chunks", vectors.shape)
-
+    """
     questions = [
-        "How many credits do I need to graduate?",
-        "What are the prerequsities for COS 2021",
-        "What GPA puts an EMBA student on probation?",
-        "What is the WI-FI password"
+        "what majors are there",
     ]
 
     for q in questions:
         print("\n" + q)
         for result in search(q, chunks, vectors):
-            print(f"  {result['score']:.2f}  p.{result['printed_page_start']}  {result['section']}")
+            print(f"  {result['score']:.2f}  p.{result['printed_page_start']}  {result['section']} {result['text']}")
+    """
 
+    q = model.encode("what majors are there", normalize_embeddings=True)
+    scores=vectors @ q
+    for rank, i in enumerate(np.argsort(scores)[::-1][:20], start=1):
+        print(rank, round(float(scores[i]), 2), chunks[i]["printed_page_start"], chunks[i]["section"])
+    """
     question_vector = model.encode("What is the Wi-Fi password?", normalize_embeddings=True)
     scores = vectors @ question_vector
     for i in np.argsort(scores)[::-1][:5]:
         print(f"  {scores[i]:.2f}  {chunks[i]['section']}")
+    """

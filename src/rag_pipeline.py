@@ -22,8 +22,8 @@ def build_prompt(question, results):
             pages = f"{r["printed_page_start"]}"
         else:
             pages = f"{r["printed_page_start"]} - {r["printed_page_end"]}"
-        parts.append(f"[S{num}] title: {r["title"]} audience {r["audience"]} section  {r["section"]} p. {pages} text: {r["text"]}")
-    parts.append(f"'Question: '{question}")
+        parts.append(f"[S{num}] title: {r['title']} audience: {r['audience']} section: {r['section']} p. {pages} text: {r['text']}")
+    parts.append(f"Question: {question}")
     return '\n\n'.join(parts)
 
 def answer(question, chunks, vectors):
@@ -32,6 +32,7 @@ def answer(question, chunks, vectors):
         return "This couldn't be found in the AUBG documents."
     else:
         prompt = build_prompt(question, results)
+        print(prompt)
         return generate_response(INSTRUCTIONS, prompt)
 
 if __name__ == "__main__":
@@ -41,7 +42,12 @@ if __name__ == "__main__":
         if question == "End":
             break
         chunks, vectors = retriever.load_index()
+        results = retriever.search(question, chunks, vectors)
+        for r in results:
+            print(round(r["score"], 2), r["printed_page_start"], r["section"])
+        print()
         print(answer(question, chunks, vectors))
+        print()
 
 
 

@@ -22,7 +22,7 @@ with st.sidebar:
                 "- What COS courses can I take?\n"
                 "- What is academic probation?")
 
-@st.cache_resource
+@st.cache_resource(show_spinner="Preparing the AUBG documents (first start takes a minute)...")
 def load():
     download_all()
     return retriever.load_index()
