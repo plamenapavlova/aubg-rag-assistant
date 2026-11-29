@@ -1,17 +1,30 @@
 import streamlit as st
+
+from scripts.download_documents import download_all
 from src import retriever
+from src.document_loader import load_sources
 from src.rag_pipeline import answer
 
-st.title("AUBG RAG ASSISTANT")
+st.title("Unofficial AUBG RAG ASSISTANT")
 st.caption(
     "Ask questions about AUBG courses, majors, registration and academic policies. "
     "Answers come only from the official Undergraduate Catalog 2026-27, the Student Handbook 2025-26 "
     "and the EMBA policies, with the document and page for each fact. "
     "This is a student project, not an official AUBG service, so confirm important decisions with the Registrar."
 )
+with st.sidebar:
+    st.header("About")
+    for source in load_sources():
+        st.markdown(f"- {source['title']} ({source['year']})")
+
+    st.header("Try asking")
+    st.markdown("- How many credits do I need to graduate?\n"
+                "- What COS courses can I take?\n"
+                "- What is academic probation?")
 
 @st.cache_resource
 def load():
+    download_all()
     return retriever.load_index()
 
 chunks, vectors = load()
@@ -31,6 +44,9 @@ if prompt:
 
     with st.chat_message("assistant"):
         with st.spinner("Searching the AUBG documents..."):
-            response = answer(prompt, chunks, vectors)
+            try:
+                response = answer(prompt, chunks, vectors)
+            except Exception:
+                response = "Something went wrong, please try again."
         st.markdown(response)
     st.session_state.messages.append({"role": "assistant", "content": response})
