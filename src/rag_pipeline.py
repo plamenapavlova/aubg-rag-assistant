@@ -1,7 +1,7 @@
 from src import retriever
 from src.llm_client import generate_response
 
-INSTRUCTIONS = """You answer questions from AUBG students using only the sources provided below the question.
+INSTRUCTIONS = """You answer questions from AUBG students using only the sources provided with the question.
 
 Rules:
 - Use only what is explicitly stated in the sources. Do not use outside knowledge or guess.
@@ -32,7 +32,6 @@ def answer(question, chunks, vectors):
         return "This couldn't be found in the AUBG documents."
     else:
         prompt = build_prompt(question, results)
-        print(prompt)
         return generate_response(INSTRUCTIONS, prompt)
 
 if __name__ == "__main__":

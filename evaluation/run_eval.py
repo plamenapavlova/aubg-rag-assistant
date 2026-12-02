@@ -1,6 +1,7 @@
 import json
 from src import config
 from src import retriever
+from src.rag_pipeline import answer
 
 QUESTIONS_FILE = config.PROJECT_ROOT/ "evaluation" / "questions.json"
 
@@ -43,8 +44,25 @@ def evaluate():
     print("Correct chunk scores:", sorted(correct_scores))
     print(f"Unanswerable best scores ({unanswerable_count}):", sorted(unanswerable_scores))
 
+def evaluate_llm():
+    questions = load_questions()
+    not_found_q = [q for q in questions if q["answer"] == "not found"]
+    chunks, vectors = retriever.load_index()
+
+    correctly_refused = []
+    not_refused = []
+    for q in not_found_q:
+        output = answer(q["question"], chunks, vectors)
+        if "found in the AUBG documents" in output:
+            correctly_refused.append((q["question"], output))
+        else:
+            not_refused.append((q["question"], output))
+
+    return f"Correctly refused - {len(correctly_refused)} - {correctly_refused}\nNot refused - {len(not_refused)} - {not_refused}"
+
 if __name__ == "__main__":
     evaluate()
+    print(evaluate_llm())
 
 
 

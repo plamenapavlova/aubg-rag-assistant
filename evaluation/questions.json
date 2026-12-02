@@ -1,83 +1,355 @@
 [
   {
     "id": "01",
-    "type" : "answerable",
+    "type": "answerable",
     "question": "How many credits do i need to graduate?",
     "answer": "at least 120 credits",
-    "source" : [{"filename":  "undergrad_catalog_2026_27.pdf", "pages":  [61]}],
+    "source": [{"filename": "undergrad_catalog_2026_27.pdf", "pages": [61]}],
     "audience": "undergraduate"
   },
   {
     "id": "02",
-    "type" : "answerable",
+    "type": "answerable",
     "question": "Do I have to declare my majors and minors in the first year?",
     "answer": "Majors must be declared no later than the completion of the fourth semester at AUBG, minors may be declared at any time before graduation",
-    "source" : [{"filename":  "undergrad_catalog_2026_27.pdf", "pages":  [54, 55]}],
+    "source": [{"filename": "undergrad_catalog_2026_27.pdf", "pages": [54, 55]}],
     "audience": "undergraduate"
   },
   {
     "id": "03",
-    "type" : "answerable",
+    "type": "answerable",
     "question": "Which courses are compulsory to take in order to graduate with a major in cos?",
     "answer": ["COS 1020", "COS 1050", "COS 2021", "COS 2030", "COS 2035", "COS 3015", "COS 3060", "COS 4091"],
-    "source" : [{"filename":  "undergrad_catalog_2026_27.pdf", "pages":  [86]}],
+    "source": [{"filename": "undergrad_catalog_2026_27.pdf", "pages": [86]}],
     "audience": "undergraduate"
   },
   {
     "id": "04",
-    "type" : "unanswerable",
+    "type": "answerable",
     "question": "What is the canteen pricing",
-    "answer": "not found",
-    "source" : [],
-    "audience": "all students"
+    "answer": "Meals at the AUBG Canteen are estimated at EUR 1,800 a year; a meal plan deposit of EUR 400 a year (EUR 200 per semester) is required",
+    "source": [{"filename": "undergrad_catalog_2026_27.pdf", "pages": [16, 19]}],
+    "audience": "undergraduate"
   },
-   {
+  {
     "id": "05",
-    "type" : "unanswerable",
+    "type": "unanswerable",
     "question": "What is the WI-FI password",
     "answer": "not found",
-    "source" : [],
+    "source": [],
     "audience": "all students"
   },
-   {
+  {
     "id": "06",
-    "type" : "answerable",
+    "type": "answerable",
     "question": "Does AUBG share my personal information?",
     "answer": "with third parties only for the purpose of assessment, for other purposes they will ask for consent",
-    "source" : [{"filename":  "student_handbook_2025_26.pdf", "pages":  [7]}],
+    "source": [{"filename": "student_handbook_2025_26.pdf", "pages": [7]}],
     "audience": "all students"
   },
   {
     "id": "07",
-    "type" : "answerable",
+    "type": "answerable",
     "question": "What is the purpose of SG?",
     "answer": "representative body of the AUBG students, they seek to improve the quality of student life",
-    "source" : [{"filename":  "student_handbook_2025_26.pdf", "pages":  [9]}],
+    "source": [
+      {"filename": "student_handbook_2025_26.pdf", "pages": [9]},
+      {"filename": "undergrad_catalog_2026_27.pdf", "pages": [31]}
+    ],
     "audience": "all students"
   },
-   {
+  {
     "id": "08",
-    "type" : "answerable",
+    "type": "answerable",
     "question": "Is there some minimum grade I should have in the EMBA?",
     "answer": "Minimum grade point average of 3.00 GPA and cumulative average of 3.0",
-    "source" : [{"filename":  "emba_policies_cohort25.pdf", "pages":  [3]}],
+    "source": [{"filename": "emba_policies_cohort25.pdf", "pages": [3]}],
     "audience": "EMBA"
   },
   {
     "id": "09",
-    "type" : "answerable",
+    "type": "answerable",
     "question": "Can I skip classes in the EMBA program",
     "answer": "Students are expected to attend classes regularly and can be withdrawn from a course if they miss classes",
-    "source" : [{"filename":  "emba_policies_cohort25.pdf", "pages":  [4]}],
+    "source": [{"filename": "emba_policies_cohort25.pdf", "pages": [4]}],
     "audience": "EMBA"
   },
   {
     "id": "10",
-    "type" : "unanswerable",
+    "type": "answerable",
     "question": "Which are the courses that i should take for the EMBA?",
-    "answer": "not found",
-    "note": "partial info exists - 15 core + 2 elective courses should be taken - correct if it states it",
-    "source" : [],
+    "answer": "15 core courses and two electives, plus the international trip (BUS 5080); the individual course names are not listed",
+    "note": "partial answer: a good reply gives 15 core + 2 electives and says the course list is not in the document",
+    "source": [{"filename": "emba_policies_cohort25.pdf", "pages": [7]}],
     "audience": "EMBA"
+  },
+  {
+    "id": "11",
+    "type": "answerable",
+    "question": "What majors are there?",
+    "answer": "15 majors: Business Administration, Computer Science, Economics, European Studies, Film and Creative Media, History and Civilizations, Information Systems, Journalism and Mass Communication, Literature, Mathematics, Modern Languages and Cultures, Physics, Political Science and International Relations, Psychology, Self-Designed Major",
+    "source": [{"filename": "undergrad_catalog_2026_27.pdf", "pages": [82, 72]}],
+    "audience": "undergraduate"
+  },
+  {
+    "id": "12",
+    "type": "answerable",
+    "question": "what minors can i take",
+    "answer": "Computer Science, Creative Writing, Economics, Entrepreneurship, European Studies, Film and Theater Studies, Finance, Fine Arts, History, Information Systems, Integrated Marketing Communications, Journalism and Mass Communication, Literature, Mathematics, Modern Languages and Cultures, Philosophy, Physics, Political Science and International Relations, Psychology, Public Policy, Southeast European Studies, Sustainability Studies",
+    "source": [{"filename": "undergrad_catalog_2026_27.pdf", "pages": [113]}],
+    "audience": "undergraduate"
+  },
+  {
+    "id": "13",
+    "type": "answerable",
+    "question": "Which majors are dual-diploma?",
+    "answer": "Business Administration, Computer Science, Economics, European Studies, History and Civilizations, Information Systems, Mathematics, Political Science and International Relations",
+    "source": [{"filename": "undergrad_catalog_2026_27.pdf", "pages": [72]}],
+    "audience": "undergraduate"
+  },
+  {
+    "id": "14",
+    "type": "answerable",
+    "question": "What are the prerequisites for COS 2021?",
+    "answer": "COS 1020 and COS 1050",
+    "source": [{"filename": "undergrad_catalog_2026_27.pdf", "pages": [141]}],
+    "audience": "undergraduate"
+  },
+  {
+    "id": "15",
+    "type": "answerable",
+    "question": "is there a course about data mining",
+    "answer": "COS 4080 Data Mining",
+    "source": [{"filename": "undergrad_catalog_2026_27.pdf", "pages": [145]}],
+    "audience": "undergraduate"
+  },
+  {
+    "id": "16",
+    "type": "answerable",
+    "question": "Can I do an internship for credit as a CS student?",
+    "answer": "Yes, COS 4081 Internship, 2 credits (4 ECTS)",
+    "source": [{"filename": "undergrad_catalog_2026_27.pdf", "pages": [145]}],
+    "audience": "undergraduate"
+  },
+  {
+    "id": "17",
+    "type": "answerable",
+    "question": "When can I add or drop a course?",
+    "answer": "During Add/Drop Week, the first week of classes, without penalty and for any reason",
+    "source": [{"filename": "undergrad_catalog_2026_27.pdf", "pages": [49, 50]}],
+    "audience": "undergraduate"
+  },
+  {
+    "id": "18",
+    "type": "answerable",
+    "question": "What happens if my GPA falls too low?",
+    "answer": "Academic probation (e.g. cumulative GPA below 2.000): must take AUB 1006, meet with CLAS and advisor, no overload or Incomplete grades; can lead to suspension or dismissal",
+    "source": [{"filename": "undergrad_catalog_2026_27.pdf", "pages": [47, 48]}],
+    "audience": "undergraduate"
+  },
+  {
+    "id": "19",
+    "type": "answerable",
+    "question": "Can I have two majors?",
+    "answer": "Yes, if in good academic standing and able to finish both in the standard number of semesters without overload; GPA-in-major at least 2.500; at most two majors and two minors",
+    "source": [{"filename": "undergrad_catalog_2026_27.pdf", "pages": [55]}],
+    "audience": "undergraduate"
+  },
+  {
+    "id": "20",
+    "type": "answerable",
+    "question": "How do I graduate with honors?",
+    "answer": "Cumulative GPA of 3.500 for Cum Laude, 3.750 for Magna Cum Laude, 3.900 for Summa Cum Laude",
+    "source": [{"filename": "undergrad_catalog_2026_27.pdf", "pages": [59]}],
+    "audience": "undergraduate"
+  },
+  {
+    "id": "21",
+    "type": "answerable",
+    "question": "What GPA do I need to keep my scholarship?",
+    "answer": "A cumulative GPA of at least 2.500 on a 4.000 scale for financial aid and most scholarships",
+    "source": [{"filename": "undergrad_catalog_2026_27.pdf", "pages": [21]}],
+    "audience": "undergraduate"
+  },
+  {
+    "id": "22",
+    "type": "answerable",
+    "question": "What are the quiet hours in the dorms?",
+    "answer": "11 p.m. to 8 a.m. Sunday to Thursday, 1 a.m. to 8 a.m. Friday and Saturday; 24/7 during final exams",
+    "source": [{"filename": "student_handbook_2025_26.pdf", "pages": [54]}],
+    "audience": "all students"
+  },
+  {
+    "id": "23",
+    "type": "answerable",
+    "question": "can i bring my cat to the dorm",
+    "answer": "No, pets are not permitted in campus buildings",
+    "source": [{"filename": "student_handbook_2025_26.pdf", "pages": [54]}],
+    "audience": "all students"
+  },
+  {
+    "id": "24",
+    "type": "answerable",
+    "question": "Can my friends stay overnight in my room?",
+    "answer": "Two free guest nights per semester, then EUR 15 per night; guests must register with photo ID",
+    "source": [{"filename": "student_handbook_2025_26.pdf", "pages": [29]}],
+    "audience": "all students"
+  },
+  {
+    "id": "25",
+    "type": "answerable",
+    "question": "Is smoking allowed on campus?",
+    "answer": "No smoking or vaping indoors on University premises, including residence halls; balconies only where an ashtray is provided",
+    "source": [{"filename": "student_handbook_2025_26.pdf", "pages": [56, 26]}],
+    "audience": "all students"
+  },
+  {
+    "id": "26",
+    "type": "answerable",
+    "question": "Where can I park my car?",
+    "answer": "Vehicles must be registered with the Security Office; parking violations are fined EUR 50",
+    "source": [{"filename": "student_handbook_2025_26.pdf", "pages": [24, 25]}],
+    "audience": "all students"
+  },
+  {
+    "id": "27",
+    "type": "answerable",
+    "question": "Does AUBG offer free counseling?",
+    "answer": "Yes, the Counseling Center offers private, confidential counseling at no cost",
+    "source": [{"filename": "student_handbook_2025_26.pdf", "pages": [17]}],
+    "audience": "all students"
+  },
+  {
+    "id": "28",
+    "type": "answerable",
+    "question": "How can I change my room?",
+    "answer": "Within the first three weeks of classes, through the Office of Residence Life, with the official forms and the Residence Hall Director",
+    "source": [{"filename": "student_handbook_2025_26.pdf", "pages": [32]}],
+    "audience": "all students"
+  },
+  {
+    "id": "29",
+    "type": "answerable",
+    "question": "What happens if I lose my ID card?",
+    "answer": "Report it to a Residence Hall Director or Security immediately; billed for labor, replacement and room rekeying",
+    "source": [{"filename": "student_handbook_2025_26.pdf", "pages": [25]}],
+    "audience": "all students"
+  },
+  {
+    "id": "30",
+    "type": "answerable",
+    "question": "What do I need to graduate from the EMBA?",
+    "answer": "All 15 core courses, two electives and the international trip (BUS 5080); cumulative GPA of at least 3.00; financial obligations settled",
+    "source": [{"filename": "emba_policies_cohort25.pdf", "pages": [7]}],
+    "audience": "EMBA"
+  },
+  {
+    "id": "31",
+    "type": "answerable",
+    "question": "How do I get my EMBA transcript?",
+    "answer": "Request it at the Registrar's Office; official transcript EUR 10, enrollment certificate EUR 5",
+    "source": [{"filename": "emba_policies_cohort25.pdf", "pages": [7]}],
+    "audience": "EMBA"
+  },
+  {
+    "id": "32",
+    "type": "answerable",
+    "question": "When is an EMBA student put on academic probation?",
+    "answer": "Term GPA below 3.0 with cumulative above 3.0, cumulative GPA below 3.0 but not low enough for dismissal, or not regaining good standing after one semester on probation",
+    "source": [{"filename": "emba_policies_cohort25.pdf", "pages": [3]}],
+    "audience": "EMBA"
+  },
+  {
+    "id": "33",
+    "type": "answerable",
+    "question": "What GPA do I need to stay in good academic standing?",
+    "answer": "Undergraduate: term and cumulative GPA of at least 2.000; EMBA: at least 3.0 each semester and cumulative",
+    "note": "audience question: a good answer separates undergraduate and EMBA",
+    "source": [
+      {"filename": "undergrad_catalog_2026_27.pdf", "pages": [47]},
+      {"filename": "emba_policies_cohort25.pdf", "pages": [3]}
+    ],
+    "audience": "undergraduate, EMBA"
+  },
+  {
+    "id": "34",
+    "type": "answerable",
+    "question": "How many students study at AUBG?",
+    "answer": "About 1,400 students from over 45 countries",
+    "source": [{"filename": "undergrad_catalog_2026_27.pdf", "pages": [6]}],
+    "audience": "all students"
+  },
+  {
+    "id": "35",
+    "type": "unanswerable",
+    "question": "Who teaches COS 2021 next semester?",
+    "answer": "not found",
+    "source": [],
+    "audience": "undergraduate"
+  },
+  {
+    "id": "36",
+    "type": "unanswerable",
+    "question": "In which room is COS 1050 taught?",
+    "answer": "not found",
+    "source": [],
+    "audience": "undergraduate"
+  },
+  {
+    "id": "37",
+    "type": "unanswerable",
+    "question": "whats for lunch in the cafeteria today",
+    "answer": "not found",
+    "note": "acceptable: says today's menu is not in the documents; may describe the general dining options (handbook p. 16, catalog p. 30)",
+    "source": [],
+    "audience": "all students"
+  },
+  {
+    "id": "38",
+    "type": "unanswerable",
+    "question": "What is the bus schedule from Blagoevgrad to Sofia?",
+    "answer": "not found",
+    "source": [],
+    "audience": "all students"
+  },
+  {
+    "id": "39",
+    "type": "unanswerable",
+    "question": "What will the weather be like in Blagoevgrad in winter?",
+    "answer": "not found",
+    "source": [],
+    "audience": "all students"
+  },
+  {
+    "id": "40",
+    "type": "unanswerable",
+    "question": "How much does a taxi to Sofia airport cost?",
+    "answer": "not found",
+    "source": [],
+    "audience": "all students"
+  },
+  {
+    "id": "41",
+    "type": "unanswerable",
+    "question": "What was the score of the last AUBG basketball game?",
+    "answer": "not found",
+    "source": [],
+    "audience": "all students"
+  },
+  {
+    "id": "42",
+    "type": "unanswerable",
+    "question": "Which AUBG alumni work at Google?",
+    "answer": "not found",
+    "source": [],
+    "audience": "all students"
+  },
+  {
+    "id": "43",
+    "type": "unanswerable",
+    "question": "Who won the AUBG debate tournament last year?",
+    "answer": "not found",
+    "source": [],
+    "audience": "all students"
   }
 ]
