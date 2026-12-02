@@ -19,8 +19,17 @@ def get_lines(doc):
 
 def get_headings(doc, lines):
     headings = []
-    start = 0
 
+    if doc["headings"] == "fonts":
+        for i, line in enumerate(lines):
+            text = line["text"]
+            if line["bold"] and len(text.split()) <= config.MAX_HEADING_WORDS and not text.rstrip(".)").isdigit()\
+                    and not text.endswith((":", ",", ".")):
+                level = 1 if text.isupper() else 2
+                headings.append({"level": level, "title": text, "index": i})
+        return headings
+
+    start = 0
     for level, title, page in doc["toc"]:
         target = " ".join(title.lower().split())
         found = None
@@ -220,6 +229,7 @@ if __name__ == "__main__":
         print(chunk["page_start"], chunk["text"][:200])
         print()
     """
-    doc = load_document(load_sources()[0])  # the catalog
-    for c in make_overview_chunks(doc):
-        print(c["printed_page_start"], c["text"][:150])
+    doc = load_document(load_sources()[1])
+    headings = get_headings(doc, get_lines(doc))
+    for h in headings:
+        print(f"{h["level"]} {h["title"]}")

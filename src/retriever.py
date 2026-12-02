@@ -78,13 +78,8 @@ if __name__ == "__main__":
             print(f"  {result['score']:.2f}  p.{result['printed_page_start']}  {result['section']} {result['text']}")
     """
 
-    q = model.encode("what majors are there", normalize_embeddings=True)
+    q = model.encode("what is the purpose of sg", normalize_embeddings=True)
     scores=vectors @ q
     for rank, i in enumerate(np.argsort(scores)[::-1][:20], start=1):
         print(rank, round(float(scores[i]), 2), chunks[i]["printed_page_start"], chunks[i]["section"])
-    """
-    question_vector = model.encode("What is the Wi-Fi password?", normalize_embeddings=True)
-    scores = vectors @ question_vector
-    for i in np.argsort(scores)[::-1][:5]:
-        print(f"  {scores[i]:.2f}  {chunks[i]['section']}")
-    """
+
