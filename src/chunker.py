@@ -44,9 +44,7 @@ def get_headings(doc, lines):
                 found = i
                 break
 
-        if found is None:
-            print("not found: ", title, "page ", page)
-        else:
+        if found is not None:
             headings.append({"level": level, "title": title, "index": found})
             start = found + 1
 
