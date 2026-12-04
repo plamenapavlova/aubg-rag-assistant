@@ -5,7 +5,7 @@ from pymupdf import pymupdf
 from src import config
 import re
 
-COURSE_CODE = re.compile(r"^[A-Z]{2, 4} ?\d")
+COURSE_CODE = re.compile(r"^[A-Z]{2,4} ?\d")
 
 def load_sources():
     config.PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
