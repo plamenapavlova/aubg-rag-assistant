@@ -35,12 +35,12 @@ def answer(question, chunks, vectors):
         return generate_response(INSTRUCTIONS, prompt)
 
 if __name__ == "__main__":
+    chunks, vectors = retriever.load_index()
     print("Write your question: ")
     while True:
         question = input()
         if question == "End":
             break
-        chunks, vectors = retriever.load_index()
         results = retriever.search(question, chunks, vectors)
         for r in results:
             print(round(r["score"], 2), r["printed_page_start"], r["section"])
