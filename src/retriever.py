@@ -63,21 +63,9 @@ def search(question, chunks, vectors):
 
 
 if __name__ == "__main__":
-    chunks, vectors = load_index()
-    print(len(chunks), "chunks", vectors.shape)
-    """
-    questions = [
-        "what majors are there",
-    ]
-
-    for q in questions:
-        print("\n" + q)
-        for result in search(q, chunks, vectors):
-            print(f"  {result['score']:.2f}  p.{result['printed_page_start']}  {result['section']} {result['text']}")
-    """
-
-    q = model.encode("what is the purpose of sg", normalize_embeddings=True)
-    scores=vectors @ q
-    for rank, i in enumerate(np.argsort(scores)[::-1][:20], start=1):
-        print(rank, round(float(scores[i]), 2), chunks[i]["printed_page_start"], chunks[i]["section"])
+    if __name__ == "__main__":
+        chunks, vectors = load_index()
+        print(len(chunks), "chunks", vectors.shape)
+        for r in search("What is the purpose of SG?", chunks, vectors):
+            print(round(r["score"], 2), r["printed_page_start"], r["section"])
 

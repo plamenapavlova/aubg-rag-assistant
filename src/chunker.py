@@ -215,19 +215,6 @@ def chunk_all():
 
 
 if __name__ == "__main__":
-    """
-    sources = {}
-    for source in load_sources():
-        sources[source["filename"]] = source
-
-    catalog = load_document(sources["undergrad_catalog_2026_27.pdf"])
-    courses = make_course_chunks(catalog)
-    print(len(courses), "course chunks")
-    for chunk in courses[:3]:
-        print(chunk["page_start"], chunk["text"][:200])
-        print()
-    """
-    doc = load_document(load_sources()[1])
-    headings = get_headings(doc, get_lines(doc))
-    for h in headings:
-        print(f"{h["level"]} {h["title"]}")
+    if __name__ == "__main__":
+        chunks = chunk_all()
+        print(len(chunks), "chunks in total")

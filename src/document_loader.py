@@ -188,30 +188,11 @@ if __name__ == "__main__":
     docs = load_all()
     save_processed(docs)
 
-    by_name = {d["filename"]: d for d in docs}
-
-    emba = by_name["emba_policies_cohort25.pdf"]
-    page5 = next(p for p in emba["pages"] if p["page"] == 5)
-    print("\nEMBA page", page5["page"], "printed", page5["printed_page"])
-    for line in page5["lines"]:
-        print(" ", line["bold"], line["text"])
-
-    # Catalog: the test pages (printed 141, 208, 211, 213, 219 = PDF + 10)
-    catalog = by_name["undergrad_catalog_2026_27.pdf"]
-    for pdf_page in [151, 218, 221, 223, 229]:
-        show_course_page(catalog, pdf_page)
-
-    # Whole catalog: majors and number of courses
-    print("\nMajors found in course tables:")
-    summarize_tables(catalog)
-
-    print("\nCourses without a major:")
-    for page in catalog["pages"]:
-        for table in page["tables"]:
-            for row in table["rows"]:
-                if row["section"] is None:
-                    print(
-                        f"  page {page['page']} (printed {page['printed_page']}): {row['cells'][0]} {row['cells'][1]}")
+    for doc in docs:
+        lines = sum(len(p["lines"]) for p in doc["pages"])
+        courses = sum(len(t["rows"]) for p in doc["pages"] for t in p["tables"])
+        print(f"{doc['filename']}: {len(doc['pages'])} pages, {len(doc['toc'])} bookmarks, "
+              f"{lines} text lines, {courses} courses from tables")
 
 
 
