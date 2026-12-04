@@ -21,7 +21,7 @@ LLM_MAX_WAITING_TIME = 30
 #Retrieval settings
 EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 TOP_K = 5 #how many chunks to be sent to the LLM
-MIN_SIMILARITY = 0.3 #TO BE REFINED
+MIN_SIMILARITY = 0.3
 
 #Chunking
 MAX_CHUNK_WORDS = 180

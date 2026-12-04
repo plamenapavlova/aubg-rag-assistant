@@ -2,8 +2,6 @@ import json
 import re
 
 import numpy as np
-from networkx.algorithms.tournament import score_sequence
-from openai.types import vector_store_search_params
 from sentence_transformers import SentenceTransformer
 from src import config
 from src.chunker import chunk_all
